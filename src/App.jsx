@@ -126,6 +126,7 @@ function App() {
             </blockquote>
             <div className="hero-buttons">
               <a href="#projects" className="btn btn-primary">View My Work</a>
+              <a href="/Balista_resume.pdf" download="Balista_resume.pdf" className="btn btn-secondary">Download Resume</a>
               <a href="#contact" className="btn btn-secondary">Get in Touch</a>
             </div>
           </div>
