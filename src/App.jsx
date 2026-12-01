@@ -19,7 +19,7 @@ const TerminalIcon = () => (
   <svg className="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
 );
 
-// --- DATA & CONTENT ---
+// --- DATA & CONTENT right here!! ---
 const portfolioData = {
   profile: {
     name: "Gino Balista",
@@ -131,60 +131,24 @@ function App() {
             </div>
           </div>
 
-          <div className="dev-card">
-            <div className="card-header">
-              <span>dev_snapshot.json</span>
-              <div className="status-dot"></div>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div className="profile-avatar-wrapper">
+              <img src="/Profile-png.png" alt="Gino Balista" className="profile-avatar" />
             </div>
-            <div className="code-block">
-              <div><span className="keyword">const</span> <span className="prop">profile</span> = {`{`}</div>
-              <div style={{ paddingLeft: '16px' }}>
-                {portfolioData.profile.snapshot.map((item, index) => (
-                  <div key={item.key}>
-                    <span className="prop">{item.key}</span>:{' '}
-                    {item.type === 'string'
-                      ? <span className="string">"{item.value}"</span>
-                      : `[${item.value.map(v => `"${v}"`).join(', ')}]`}
-                    {index < portfolioData.profile.snapshot.length - 1 && ','}
-                  </div>
-                ))}
+            <div className="dev-card">
+              <div className="card-header">
+                <span>dev_snapshot.json</span>
+                <div className="status-dot"></div>
               </div>
-              <div>{`};`}</div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* About Section */}
-      <section id="about" className="about section">
-        <div className="container">
-          <h2>About Me</h2>
-          <div className="grid about-content">
-            <p className="text-muted">
-              I'm <name>{portfolioData.profile.name}</name>, an IT student focused on learning how software is built from the ground up. I spend my time practicing frontend and backend fundamentals working with tools like React, Java, and Firebase and steadily sharpening my problem-solving skills with the goal of becoming a full-stack developer.
-            </p>
-            <div className="about-card">
-              <p className="text-muted">
-                As an IT student, I spend most of my time practicing what we cover in class and figuring out how things work behind the scenes. I'm still early in my journey, but I enjoy learning new tools, fixing my own bugs, and getting better at coding one step at a time.
-              </p>
-              <a href="#projects" className="btn btn-secondary" style={{ marginTop: '16px', display: 'inline-block' }}>
-                View My Projects
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="skills section">
-        <div className="container">
-          <h2>Technical Skills</h2>
-          <div className="skills-filter">
-            {skillCategories.map(category => (
-              <button
-                key={category}
-                onClick={() => setActiveFilter(category)}
-                className={`filter-btn ${activeFilter === category ? 'active' : ''}`}
+              <div className="code-block">
+                <div><span className="keyword">const</span> <span className="prop">profile</span> = {`{`}</div>
+                <div style={{ paddingLeft: '16px' }}>
+                  {portfolioData.profile.snapshot.map((item, index) => (
+                    <div key={item.key}>
+                      <span className="prop">{item.key}</span>:{' '}
+                      {item.type === 'string'
+                        ? <span className="string">"{item.value}"</span>
+                        : `[${item.value.map(v => `"${v}"`).join(', ')}]`} {index < portfolioData.profile.snapshot.length - 1 && ','} </div> ))} </div> <div>{`};`}</div> </div> </div> </div> </div> </header>  {/* About Section */} <section id="about" className="about section"> <div className="container"> <h2>About Me</h2> <div className="grid about-content"> <p className="text-muted"> I'm <name>{portfolioData.profile.name}</name>, an IT student focused on learning how software is built from the ground up. I spend my time practicing frontend and backend fundamentals working with tools like React, Java, and Firebase and steadily sharpening my problem-solving skills with the goal of becoming a full-stack developer. </p> <div className="about-card"> <p className="text-muted"> As an IT student, I spend most of my time practicing what we cover in class and figuring out how things work behind the scenes. I'm still early in my journey, but I enjoy learning new tools, fixing my own bugs, and getting better at coding one step at a time. </p> <a href="#projects" className="btn btn-secondary" style={{ marginTop: '16px', display: 'inline-block' }}> View My Projects </a> </div> </div> </div> </section>  {/* Skills Section */} <section id="skills" className="skills section"> <div className="container"> <h2>Technical Skills</h2> <div className="skills-filter"> {skillCategories.map(category => ( <button key={category} onClick={() => setActiveFilter(category)} className={`filter-btn ${activeFilter === category ? 'active' : ''}`}
               >
                 {category}
               </button>
@@ -283,4 +247,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; 
